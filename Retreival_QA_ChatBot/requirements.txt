@@ -1,0 +1,19 @@
+# Minimal set of requirements - pin versions as needed for your environment
+python-dotenv>=1.0.0
+numpy>=1.25
+streamlit>=1.18.0
+
+# LangChain & Google GenAI bindings - these package names/versions differ per install.
+# Adjust the versions according to your environment. Keep them flexible if you will use your own setup.
+langchain>=0.1.0
+langchain-google-genai>=0.1.0
+langchain-community>=0.0.1
+# If you use sentence-transformers or other embedding providers, add them here:
+sentence-transformers>=2.2.2
+
+# Optional: if you will use a real FAISS backend locally (recommended)
+faiss-cpu>=1.7.3
+
+# Developer utilities
+black
+isort

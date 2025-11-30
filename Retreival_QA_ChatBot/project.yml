@@ -1,0 +1,18 @@
+name: codebasics-langchain-qa
+version: 0.1.0
+description: "LangChain QA demo using Google Generative AI embeddings + FAISS local store."
+structure:
+  - README.md
+  - requirements.txt
+  - .env.template
+  - langchain_helper.py        # Version 1 (main helper)
+  - langchain_helper_v2.py     # Version 2 (class-based helper)
+  - main.py                    # Streamlit web UI
+  - faiss_store_hf_dummy_creator.py
+  - data/
+    - codebasics_faqs.csv      # (optional) your CSV with a 'prompt' column
+  - faiss_store_local/         # persisted vector store files (created by create_vector_db)
+  - working.txt
+notes:
+  - Use a virtualenv or conda environment to isolate dependencies.
+  - The FAISS store is persisted under ./faiss_store_local by default; change via VECTORDB_PATH env var.

@@ -1,0 +1,29 @@
+How it works (project flow diagram)
+
+CSVLoader -> reads CSV file with 'prompt' column
+
+Embeddings -> convert documents to vectors (Google embeddings or fallback)
+
+FAISS.from_documents -> index vectors into FAISS
+
+save_local/persist -> persist FAISS to disk
+
+Chain build -> load FAISS -> retriever -> prompt template -> LLM -> StrOutputParser
+
+Streamlit UI -> takes user input -> invokes chain -> displays result
+
+(Visual diagram: CSV -> Embeddings -> FAISS -> Retriever -> Prompt -> LLM -> Response)
+
+API Key Setup
+
+Obtain a Google Generative AI / Gemini API key using Google Cloud console or your organization's key
+
+Add it to .env as GOOGLE_API_KEY=your_key_here
+
+The helper scripts read this key from environment variables
+
+Notes & Troubleshooting
+
+If FAISS fails to load, the helper creates a small in-memory FAISS index for demo queries.
+
+Different LangChain releases have different method names for persistence; the helper tries common
