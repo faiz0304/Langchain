@@ -1,0 +1,50 @@
+Research News Paper Agent - Working Guide
+
+This project fetches news articles from URLs, processes them, creates embeddings, stores them in FAISS, and allows querying using Groq LLM. Here's a detailed workflow:
+
+1. User Interface (Streamlit)
+   - The app has a sidebar to input up to 3 URLs of news articles.
+   - "Process URLs" button triggers the pipeline for fetching, processing, and embedding documents.
+
+2. Loading Documents
+   - URLs are loaded using UnstructuredURLLoader from LangChain.
+   - It fetches the raw text content of the webpages for processing.
+
+3. Text Splitting
+   - Long text is split into smaller chunks using RecursiveCharacterTextSplitter.
+   - Chunks are created using separators like "\n\n", "\n", ".", and ",".
+   - Chunk size is set to 1000 characters to balance context for embeddings and retrieval.
+
+4. Creating Embeddings
+   - HuggingFaceEmbeddings is used to convert text chunks into vector embeddings.
+   - These embeddings represent the semantic meaning of the text in vector space.
+
+5. Storing in FAISS
+   - FAISS vector store indexes the embeddings for fast similarity search.
+   - The vector store is saved locally as `faiss_store_hf.pkl` using pickle.
+   - This allows reusing embeddings later without reprocessing URLs.
+
+6. Querying with Groq LLM
+   - User inputs a question in the main app interface.
+   - The vectorstore retrieves the most relevant document chunks for the query.
+   - Version 1: Uses LangChain chaining (`combine_docs_chain`) to invoke LLM and parse answer.
+   - Version 2: Manually formats the prompt with retrieved context and calls LLM.
+
+7. Prompt Template
+   - Custom prompt instructs LLM to use only the retrieved documents.
+   - Ensures answers are concise and relevant to the input documents.
+
+8. Displaying Output
+   - The app shows:
+     - Answer from the LLM
+     - Sources of documents retrieved
+   - Sources are extracted from document metadata (URL or "Unknown Source").
+
+9. Workflow Summary
+   - Input URLs → Load Documents → Split Text → Create Embeddings → Save FAISS
+   - Input Query → Retrieve Relevant Docs → Format Prompt → Invoke LLM → Show Answer & Sources
+
+Tips:
+- For large articles or multiple URLs, processing may take longer.
+- The `faiss_store_hf.pkl` file must exist to query efficiently.
+- You can re-run "Process URLs" to update embeddings for new articles.

@@ -1,0 +1,10 @@
+name: research-news-agent
+dependencies:
+  - python=3.10
+  - streamlit
+  - langchain
+  - langchain-huggingface
+  - langchain-groq
+  - langchain-community
+  - python-dotenv
+  - faiss-cpu

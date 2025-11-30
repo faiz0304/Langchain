@@ -1,0 +1,30 @@
+FAISS Vector Store Template Guide
+
+File: faiss_store_hf.pkl
+Purpose:
+- Stores the embeddings of your documents/articles.
+- Used by LangChain to retrieve relevant chunks for LLM queries.
+- Avoid re-processing URLs each time; load this file directly.
+
+How to Use:
+1. During the first run of the Streamlit app:
+   - Enter 1-3 URLs in the sidebar.
+   - Click "Process URLs".
+   - The app will automatically fetch articles, split text, create embeddings, and save the FAISS index in this file.
+
+2. For future queries:
+   - Ensure this file exists.
+   - When you input a question, the app loads the FAISS vector store.
+   - Retrieves the most relevant chunks from previously processed documents.
+   - LLM generates the answer using these chunks as context.
+
+Tips for Viewers:
+- The file is auto-generated; do NOT edit it manually.
+- You can replace it by running "Process URLs" again for new documents.
+- Keep it in the same directory as `main.py` or update `file_path` in the code accordingly.
+- This file allows you to separate data processing (embeddings) from querying, making the app faster for repeated use.
+
+Summary:
+- Think of `faiss_store_hf.pkl` as a “knowledge base” for your LLM.
+- All future queries depend on the embeddings saved in this file.
+- This template ensures viewers understand how to generate and use it.

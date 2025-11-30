@@ -1,0 +1,37 @@
+# dummy_faiss_creator.py
+# Python 3.10+
+# Creates a dummy FAISS vector store for testing the Research News Paper Agent
+
+import pickle
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain.schema import Document
+
+# Step 1: Create sample dummy documents
+docs = [
+    Document(
+        page_content="This is a sample news article about technology.",
+        metadata={"source": "https://example.com/tech"}
+    ),
+    Document(
+        page_content="This is a sample article about finance and economy.",
+        metadata={"source": "https://example.com/finance"}
+    ),
+    Document(
+        page_content="This is a sample article about sports news.",
+        metadata={"source": "https://example.com/sports"}
+    ),
+]
+
+# Step 2: Initialize embeddings (HuggingFace)
+embeddings = HuggingFaceEmbeddings()
+
+# Step 3: Create FAISS vector store
+vectorstore_dummy = FAISS.from_documents(docs, embeddings)
+
+# Step 4: Save FAISS vector store to pickle
+dummy_file_path = "faiss_store_hf_dummy.pkl"
+with open(dummy_file_path, "wb") as f:
+    pickle.dump(vectorstore_dummy, f)
+
+print(f"Dummy FAISS vector store created at {dummy_file_path}")
