@@ -1,0 +1,40 @@
+name: cold-email-generator
+version: 1.0.0
+description: >
+  An AI-powered Cold Email Generator that scrapes job postings, extracts details,
+  matches your portfolio, and generates professional cold emails using Groq LLM.
+
+authors:
+  - name: "Faiz Ur Rehman Ashrafi"
+    role: "Developer"
+
+dependencies:
+  python: ">=3.9"
+  packages:
+    - streamlit
+    - langchain
+    - langchain-community
+    - langchain-core
+    - langchain-groq
+    - chromadb
+    - pandas
+    - python-dotenv
+    - requests
+    - beautifulsoup4
+    - tqdm
+
+environment:
+  variables:
+    GROQ_API_KEY: "YOUR_API_KEY_HERE"
+
+project_structure:
+  - main.py
+  - chains.py
+  - portfolio.py
+  - utils.py
+  - .env
+  - resource/
+  - vectorstore/
+
+run:
+  command: streamlit run main.py
