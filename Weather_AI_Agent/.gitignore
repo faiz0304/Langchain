@@ -1,0 +1,6 @@
+.env
+push_to_github.py
+__pycache__/
+*.pyc
+venv/
+practice/
